@@ -1,0 +1,13 @@
+.env
+.venv/
+chroma/
+vectorless_index.json
+data/*
+!data/.gitkeep
+__pycache__/
+*.pyc
+costs.jsonl
+.DS_Store
+
+# personal build guide — kept with the project, never published
+steps-by-steps-process.md

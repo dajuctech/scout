@@ -1,0 +1,13 @@
+# Keep the build context small and never bake secrets or local state into the image.
+.git/
+.venv/
+chroma/
+vectorless_index.json
+data/*
+!data/.gitkeep
+__pycache__/
+**/__pycache__/
+*.pyc
+costs.jsonl
+.env
+steps-by-steps-process.md

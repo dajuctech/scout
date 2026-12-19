@@ -1,0 +1,16 @@
+# Run Scout with one command:  docker compose up --build
+# The app will be at http://localhost:8501
+services:
+  scout:
+    build: .
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env                 # your API keys are injected at runtime, not baked into the image
+    volumes:
+      - ./data:/app/data             # your documents (host <-> container)
+      - ./chroma:/app/chroma         # the vector store, so the index survives restarts
+      - hf-cache:/root/.cache/huggingface   # embedding model, downloaded once
+
+volumes:
+  hf-cache:

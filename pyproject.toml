@@ -1,0 +1,36 @@
+[project]
+name = "scout"
+version = "0.1.0"
+description = "A trustworthy document Q&A assistant with a research mode."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv",
+    "litellm",
+    "langchain",
+    "langchain-core",
+    "langchain-community",
+    "langchain-text-splitters",
+    "langchain-huggingface",
+    "langchain-chroma",
+    "langchain-litellm",
+    "langchain-tavily",
+    "langgraph",
+    "chromadb",
+    "pypdf",
+    "sentence-transformers",
+    "pydantic",
+    "streamlit",
+    "deepagents",
+]
+
+[project.optional-dependencies]
+# MCP tools for the research agent. The course used langchain-mcp-adapters, now
+# archived and broken against mcp 2.x; Scout uses the official `mcp` SDK directly
+# (server in tools_server.py, client in src/mcp_tools.py) so it runs on current versions.
+mcp = ["mcp>=2"]
+langsmith = ["langsmith"]
+
+[tool.uv]
+# Scout is an application, not a library — don't try to build/install it as a package.
+package = false
